@@ -87,6 +87,7 @@ Repo kökünden sunucuyu aç (`python3 -m http.server 8767`), oyunu <http://loca
 `gecti: true` beklenir. İki "basamak" bilinen bir durumdur. Tek tek yardımcılar:
 
 - `duragan()` ve `await hareketli()`: yoldaki direk, eşya, araç, yaya gibi mantık hatalarını koordinatıyla listeler (`mantik.js`).
+- `await trafik(sn)`: iç içe geçen, bekleyen ve takılan araçlar ile ortalama hız. Trafiği değiştirince önce ve sonra ölç; iç içe geçmeyi önlemek kolayca kilitlenme yaratır.
 - `sheet([[x,z,pusula,eğim,saat], …], sütun)`: birden çok bakışı tek ekranda gösterir; `unsheet()` kapatır.
 - `play(x,z,sn)`: gerçek döngüyle hız ölçer. Önce ve sonra sürümünü aynı pencerede art arda ölç, mutlak değere güvenme.
 - `drive([yol no])`, `heat(sn)`: yol geçişi ve otomatik sürücü. `heat` önce koşmalı.
@@ -98,5 +99,5 @@ Testler geçse de değiştirdiğin yere gündüz ve gece gözle bak.
 - Proje sahibi v4.2 ve v4.3'ü henüz değerlendirmedi.
 - **Tahmini:** liman binasının cepheleri (yalnızca havadan görüldü), bazı dükkân adları, tek yönden görülen binaların diğer yüzleri, "Çerez - Şekerleme", "Bilet Satış" ve yön levhası yazıları.
 - **Hız:** 24 Aralık 2026'da test panelinde v4.2 ve v4.3 her çözünürlükte 30 karede kaldı, oysa bir kare yaklaşık 13 ms sürüyordu. Nedeni bulunamadı; gerçek tarayıcıda ölçülmeli.
-- Trafikteki araçlar kavşak birleşmelerinde seyrek de olsa iç içe geçebiliyor (`hareketli()` çıktısında `ic_ice_arac`).
+- Trafikte iki araç seyrek de olsa bir dakikaya kadar birbirini bekleyebiliyor (`trafik()` çıktısında `enUzunBekleme`).
 - Yol 130'da (354, 396) yakınındaki tepe sert.
