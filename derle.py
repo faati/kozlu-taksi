@@ -9,7 +9,7 @@ from pathlib import Path
 
 KOK = Path(__file__).resolve().parent
 # Sıra önemli: dosyalar tek <script> içinde bu sırayla birleşir. Yeni modülü buraya ekle.
-SIRA = ['1world.js', '1style.js', '1sahil.js', '1city.js', '1carsi.js', '1yali.js', '1liman.js',
+SIRA = ['1world.js', '1style.js', '1sahil.js', '1city.js', '1carsi.js', '1yali.js', '1liman.js', '1duzen.js',
         '2gl.js', '2model.js', '3game.js', '4job.js', '5main.js']
 IZINLI = {'https://www.openstreetmap.org/copyright'}
 
