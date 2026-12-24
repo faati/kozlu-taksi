@@ -2,7 +2,20 @@
 
 Zonguldak'ın Kozlu ilçesinde geçen taksi oyunu. Sarı Şahin'le çağrı al, müşteriyi yokuşun başından alıp gideceği yere bırak. Sokaklar, binalar ve eğimler gerçek harita verisinden; geri kalan her şey (modeller, dokular, sesler, ışık) kodla üretiliyor.
 
-**Oynamak için:** [`index.html`](index.html) dosyasını indirip tarayıcıda aç. İnternet gerekmez, WebGL2 destekleyen güncel bir masaüstü tarayıcı yeter.
+![Kozlu'da gün batımı](gorseller/gun-batimi.jpg)
+
+**▶ [Tarayıcıda oyna](https://faati.github.io/kozlu-taksi/)** (klavyeli bir bilgisayar ve WebGL2 destekleyen güncel bir tarayıcı gerekir)
+
+İnternetsiz oynamak için [`index.html`](index.html) dosyasını indirip tarayıcıda aç.
+
+| | |
+|---|---|
+| ![Çarşı](gorseller/carsi.jpg) Çarşı, Mithat Akif Caddesi | ![Çarşı, gece](gorseller/carsi-gece.jpg) Aynı yer gece, yağmurda |
+| ![Sahil yolu](gorseller/sahil-yolu.jpg) Akşam sahil yolu | ![Bulvar](gorseller/bulvar.jpg) Limana inen bulvar |
+
+![Sahil ve yamaçlar](gorseller/sahil.jpg)
+
+Görsellerin hepsi oyunun içinden.
 
 | Tuş | İş | Tuş | İş |
 |---|---|---|---|

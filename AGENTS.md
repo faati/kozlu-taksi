@@ -14,7 +14,8 @@ Proje sahibiyle Türkçe konuş. Yorumlar, commit mesajları ve oyun metinleri T
 
 ## Çalışma düzeni
 
-- `main` her zaman oynanabilir. Her iş ayrı dalda, sonra PR. Birleştirme kararı proje sahibinin.
+- `main` korumalı ve her zaman oynanabilir. Her iş ayrı dalda, sonra PR. `derleme` kontrolü geçmeden birleşmez. Birleştirme kararı proje sahibinin; kendi PR'ını onun onayı olmadan birleştirme.
+- `main`e giren `index.html` kendiliğinden <https://faati.github.io/kozlu-taksi/> adresinde yayına girer.
 - `index.html` ve `data.json` üretilen dosyalardır, elle düzenleme. Çakışırsa önce `src/` birleştirilir, sonra yeniden derlenir.
 - İki model aynı `src` dosyasında aynı anda çalışmasın; satırlar uzun olduğu için çakışmalar zor çözülür.
 - PR'da neyin değiştiğini, hangi testlerin koştuğunu ve neyin tahmini kaldığını yaz.
