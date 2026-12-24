@@ -70,4 +70,4 @@ function mkTTK(){headframe(156,372,44,5.2,hex(0x6f7a72),.8,.6);headframe(-112,27
  for(let k=0;k<5;k++)for(let s=0;s<16;s++){const x=640+s*5.3,z=598+k*4.6;if(nearRoadHit(x,z,2))continue;const h=terr(x,z),g=chunk(2,x,z);for(let q=0;q<4;q++)for(let r=0;r<5-q;r++)g.lat([[.001,-1.9],[.2,-1.9],[.2,1.9],[.001,1.9]],6,'z',[x+r*.42+q*.21,h+.2+q*.36,z],pick2([0x8a6a48,0x7a5a3c,0x9a7a55]),21)}
  // kömür yığınları
  for(const[x,z,r]of[[70,345,8],[92,362,6],[230,398,9]]){const h=ground(x,z);chunk(1,x,z).cyl(x,z,h-.5,h+r*.5,r,.1,18,[.07,.07,.075],21)}}
-function mkLandmarks(){mkRiver();mkHarbour();mkAreas();mkPaths();mkTTK();mkSahil()}
+function mkLandmarks(){mkRiver();mkHarbour();mkAreas();mkPaths();mkTTK();mkSahil();mkCarsi();mkYali()}
