@@ -1,0 +1,6 @@
+numpy
+scipy
+shapely>=2.1,<3
+tifffile
+Pillow
+scikit-image

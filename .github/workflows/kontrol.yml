@@ -1,0 +1,19 @@
+name: Kontrol
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  derleme:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: index.html kaynakla aynı mı, sözdizimi doğru mu
+        run: python3 derle.py --kontrol
+      - name: Bina planı sorunsuz mu, kaynakla aynı mı
+        run: |
+          pip install -r plan/requirements.txt
+          python3 plan/carsi.py
+          git diff --exit-code
