@@ -4,3 +4,4 @@ venv/
 .DS_Store
 plan/cikti/
 .claude/settings.local.json
+harita/data.json

@@ -38,7 +38,14 @@ python3 derle.py
 - `src/1carsi.js` içindeki `//@@LIST` ile `//@@END` arası bu komutla yazılır, elle düzenleme.
 - `data.json` da bu adımda yeniden yazılır; veri değişikliğini `plan/` içinde yap.
 
-`harita/` ham veriyi ve ilk harita üretim betiklerini saklar (arşiv). Uydu mozaiği repoda olmadığı için `roofs*.py` çalışmaz. Günlük işte gerekmez; `plan/temel.json` ile sonraki adımlar bu çıktının üstüne elle yapılan düzeltmeleri de içerir, `harita/` çıktısını onun üstüne yazma. `.pkl` dosyalarını yalnızca bu repodan geldiğinden eminsen aç.
+`harita/` ham harita verisini `plan/temel.json` dosyasına çevirir. Günlük işte gerekmez. `bake2.py` 2-3 dakika sürer ve bugünkü `plan/temel.json` ile birebir aynı sonucu verir:
+
+```bash
+pip install -r harita/requirements.txt
+cd harita && python3 bake2.py   # çıktı: harita/data.json
+```
+
+`roofs.py` ve `roofs2.py` arşivdir; uydu mozaiği repoda olmadığı için çalışmaz, çıktıları `harita/geo/` içinde hazır. `.pkl` dosyalarını yalnızca bu repodan geldiğinden eminsen aç.
 
 ## Kod haritası (`src/`, birleşme sırasıyla)
 
