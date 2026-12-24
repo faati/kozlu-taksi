@@ -56,6 +56,9 @@ body.menu .hud{visibility:hidden}
 @media (max-height:520px){.hud{zoom:.62}#menu h1{font-size:64px}#menu{padding:16px 24px}#menu .chk{margin:10px 0;height:12px}#menu>p{font-size:15px}#go{margin:10px 0;padding:10px 24px;font-size:19px}}
 @media (pointer:coarse){#say{bottom:auto;top:112px}}
 @media (pointer:coarse) and (orientation:portrait){#turn{top:210px;left:18px;transform:none}#say{top:260px;width:80vw}#meter{bottom:300px}#spd{bottom:190px;width:96px;height:96px;right:auto;left:16px;transform:none}#job{width:200px}}
+@media (pointer:fine) and (max-width:1100px){#say{bottom:250px}}
+@media (pointer:fine) and (max-width:900px){#job{width:min(310px,calc(100vw - 206px))}#stat{padding:8px 12px;min-width:0}#stat b{font-size:26px}#turn{left:auto;right:18px;top:104px;transform:none;padding:6px 12px 6px 8px;max-width:220px}#turn svg{width:30px;height:30px}#turn b{font-size:22px}}
+@media (pointer:fine) and (max-width:700px){#stat span{display:block;max-width:150px;font-size:14px;line-height:1.25}#map,#spd{width:150px;height:150px}#street{bottom:182px;max-width:44vw}#meter{left:auto;right:18px;bottom:180px;transform:none;zoom:.8}#say{bottom:300px;font-size:18px;width:max-content;max-width:86vw}}
 body.menu #touch{display:none}
 </style></head><body class="menu">
 <canvas id="gl"></canvas>

@@ -16,7 +16,7 @@ function mkRiver(){rivG=new Geo();const F=RV.map((r,i)=>{const a=RV[max(0,i-1)],
    for(let u=0;u<SB;u++){const A=mx(u/SB),B=mx((u+1)/SB),A0=P(A,0,A.t),B0=P(B,0,B.t),l=hypot(B0[0]-A0[0],B0[2]-A0[2]),br=[A0,B0].some(q=>{const r=nearRoad(q[0],q[2],1);return r&&r.d<r.e.hw+SW+.9});
    g.q([A0[0],A.l-2.5,A0[2]],[B0[0],B.l-2.5,B0[2]],br?P(B,0,B.t-.8):B0,br?P(A,0,A.t-.8):A0,[.62,.60,.55],wm,P(A,20,A.l),[u/SB,0,(u+1)/SB,0,(u+1)/SB,2,u/SB,2]);
    if(!br){const q=P;g.h([q(A,-.02,A.t-.1),q(B,-.02,B.t-.1),q(B,.32,B.t-.1),q(A,.32,A.t-.1),q(A,-.02,A.t+.55),q(B,-.02,B.t+.55),q(B,.32,B.t+.55),q(A,.32,A.t+.55)],[.74,.73,.69],21);
-    if(a.x<330)g.q(q(A,.15,A.t+.55),q(B,.15,B.t+.55),q(B,.15,B.t+1.15),q(A,.15,A.t+1.15),[.30,.38,.42],23,null,[0,0,l,0,l,1,0,1]);wall(A0[0],A0[2],B0[0],B0[2])}}
+    if(a.x<330)g.q(q(A,.15,A.t+.55),q(B,.15,B.t+.55),q(B,.15,B.t+1.15),q(A,.15,A.t+1.15),a.x<-300?[.06,.30,.17]:[.30,.38,.42],23,null,[0,0,l,0,l,1,0,1]);wall(A0[0],A0[2],B0[0],B0[2])}}
    const O=[.3,3,6,9,12.6],H=(f,o)=>{const p=P(f,o,0),tt=terr(p[0],p[2]),t=max(lerp(f.t,tt,ss(4,12.5,o)),o>2?tt+.02:-9)+.04,r=roadH(p[0],p[2],1);return[p[0],r===r?min(t,r-.25):t,p[2]]},pav=a.x<330;
    for(let k=0;k<4;k++)g.q(H(a,O[k]),H(a,O[k+1]),H(b,O[k+1]),H(b,O[k]),pav?[.62,.60,.56]:[.6,.2,0],pav?16:3,[a.x,-999,a.z],[0,0,0,0,0,0,0,0])}}}
 // mendirekler: taş dolgu + beton yol
@@ -39,7 +39,7 @@ const nearRoadHit=(x,z,m=1)=>{const r=nearRoad(x,z,1);return!!r&&r.d<r.e.hw+SW+m
 function mkAreas(){for(const A of AREAS){const{p,cx,cz}=A,y=A.y;if(A.k===2){ // park etmiş araçlar
    let bi=0,bl=0;for(let i=0;i<p.length;i++){const b=p[(i+1)%p.length],l=hypot(b[0]-p[i][0],b[1]-p[i][1]);if(l>bl){bl=l;bi=i}}const a=p[bi],b=p[(bi+1)%p.length],ux=(b[0]-a[0])/bl,uz=(b[1]-a[1])/bl,nx=-uz,nz=ux;let n=0;
    for(let v=3;v<160&&n<90;v+=(round((v-3)/8)%2?11.4:5.2))for(let u=2;u<bl+60&&n<90;u+=2.7){if(rnd()<.42)continue;const x=a[0]+ux*(u-30)+nx*v,z=a[1]+uz*(u-30)+nz*v;if([[1.4,2.6],[-1.4,2.6],[1.4,-2.6],[-1.4,-2.6]].some(q=>!inPoly(p,x+ux*q[0]+nx*q[1],z+uz*q[0]+nz*q[1])))continue;if(nearRoadHit(x,z,1.2)||(pgrid.get(key(floor(x/PC),floor(z/PC)))||[]).some(q=>hypot(q.x-x,q.z-z)<2.4))continue;if(buildings.some(B=>abs(B.cx-x)<40&&abs(B.cz-z)<40&&inPoly(B.p,x,z)))continue;n++;
-    const t=rnd(),c={m:t<.45?'sedan':t<.92?'hatch':'minibus',x,z,yaw:atan2(nx,nz)+(rnd()<.5?PI:0)+(rnd()-.5)*.06,col:PCOL[floor(rnd()*PCOL.length)],wl:-1,pk:1,v:0,vx:0,vz:0,w:0,p:0,wa:rnd()*6,gp:0,gr:0};c.half=c.m==='sedan'?1.3:c.m==='hatch'?1.1:1.7;c.wid=c.m==='minibus'?.97:.82;c.y=0;put(parkG,key(floor(x/PC),floor(z/PC)),c)}continue}
+    const t=rnd(),pk=pickCar(rnd),c={m:pk[0],x,z,yaw:atan2(nx,nz)+(rnd()<.5?PI:0)+(rnd()-.5)*.06,col:pk[3],wl:-1,pk:1,v:0,vx:0,vz:0,w:0,p:0,wa:rnd()*6,gp:0,gr:0};c.half=pk[1];c.wid=pk[2];c.y=0;put(parkG,key(floor(x/PC),floor(z/PC)),c)}continue}
   if(A.k===5){for(let k=0,m=0;k<4000&&m<420;k++){const x=lerp(A.x0,A.x1,rnd()),z=lerp(A.z0,A.z1,rnd());if(!inPoly(p,x,z)||nearRoadHit(x,z))continue;m++;const h=terr(x,z),g=chunk(2,x,z);g.box(x-.45,x+.45,h-.4,h+.28,z-1,z+1,[.82,.81,.78],21);g.box(x-.3,x+.3,h,h+1.15,z-1.02,z-.92,[.9,.9,.88],21)}continue}
   if(y!==y||(A.k!==1&&A.k!==3&&A.k!==6))continue;
   const g=chunk(0,cx,cz),fan=(q,h,c,m)=>{const ix=q.map(v=>g.v(v[0],h,v[1],0,1,0,c,m));for(const t of earcut(q))g.i.push(ix[t])},ln=(a,b,w,h,c=[.92,.92,.9])=>{const l=hypot(b[0]-a[0],b[1]-a[1])||1,nx=-(b[1]-a[1])/l*w,nz=(b[0]-a[0])/l*w;g.q([a[0]-nx,h,a[1]-nz],[a[0]+nx,h,a[1]+nz],[b[0]+nx,h,b[1]+nz],[b[0]-nx,h,b[1]-nz],c,24,[a[0],-999,a[1]])};
@@ -70,4 +70,4 @@ function mkTTK(){headframe(156,372,44,5.2,hex(0x6f7a72),.8,.6);headframe(-112,27
  for(let k=0;k<5;k++)for(let s=0;s<16;s++){const x=640+s*5.3,z=598+k*4.6;if(nearRoadHit(x,z,2))continue;const h=terr(x,z),g=chunk(2,x,z);for(let q=0;q<4;q++)for(let r=0;r<5-q;r++)g.lat([[.001,-1.9],[.2,-1.9],[.2,1.9],[.001,1.9]],6,'z',[x+r*.42+q*.21,h+.2+q*.36,z],pick2([0x8a6a48,0x7a5a3c,0x9a7a55]),21)}
  // kömür yığınları
  for(const[x,z,r]of[[70,345,8],[92,362,6],[230,398,9]]){const h=ground(x,z);chunk(1,x,z).cyl(x,z,h-.5,h+r*.5,r,.1,18,[.07,.07,.075],21)}}
-function mkLandmarks(){mkRiver();mkHarbour();mkAreas();mkPaths();mkTTK()}
+function mkLandmarks(){mkRiver();mkHarbour();mkAreas();mkPaths();mkTTK();mkSahil()}
