@@ -104,9 +104,9 @@ const parkNear=(x,z,r=1)=>{const o=[],a=floor(x/PC),b=floor(z/PC);for(let i=-r;i
 function setPark(c){const f=[sin(c.yaw),cos(c.yaw)],q=(a,b)=>ground(c.x+f[0]*a+f[1]*b,c.z+f[1]*a-f[0]*b,c.y||c.h0),A=q(1.2,.7),B=q(1.2,-.7),C=q(-1.2,.7),D=q(-1.2,-.7);c.y=(A+B+C+D)/4;c.gp=atan2(C+D-A-B,4.8);c.gr=atan2(A+C-B-D,2.8)}
 function clearPark(p){for(const[k,g]of parkG){const n=g.filter(c=>hypot(c.x-p.x,c.z-p.z)>9.5&&hypot(c.x-p.px,c.z-p.pz)>6);if(n.length!==g.length)parkG.set(k,n)}}
 function stepTraffic(dt){for(let i=loose.length-1;i>=0;i--){const c=loose[i];slide(c,dt);setPark(c);if(c.wl<=0){c.wl=-1;c.vx=c.vz=c.w=0;loose.splice(i,1)}}while(cars.length<G.nc)if(cars.length===(spawn(G.t<1),cars.length)&&R()<.5)break;
- for(let i=cars.length-1;i>=0;i--){const c=cars[i],d=hypot(c.x-car.x,c.z-car.z);if(d>430||(c.stuck>14&&d>60)||(c.stuck>9&&d>25&&dot(norm([c.x-camS.e[0],0,c.z-camS.e[2]]),camS.d)<.3)||(c.wl<0&&d>150)){cars.splice(i,1);continue}
+ for(let i=cars.length-1;i>=0;i--){const c=cars[i],d=hypot(c.x-car.x,c.z-car.z);if(d>430||(c.stuck>14&&d>60)||(c.stuck>9&&d>25&&dot(norm([c.x-camS.e[0],0,c.z-camS.e[2]]),camS.d)<.3)||(c.wl<0&&(d>150||(d>35&&G.t-(c.kz||0)>20&&dot(norm([c.x-camS.e[0],0,c.z-camS.e[2]]),camS.d)<.3)))){cars.splice(i,1);continue}
   if(c.wl){ // çarpılmış, serbest kayıyor
-   if(c.wl>0){slide(c,dt);if(c.wl<=0){const r=nearRoad(c.x,c.z,1);if(c.big||!r||r.d>r.e.hw){c.wl=-1;c.vx=c.vz=0}else{c.wl=0;c.nx=undefined;c.on=null;c.geri=c.mola=0;c.e=r.e;c.s=r.s;c.dir=r.e.o?1:(sin(c.yaw)*r.ux+cos(c.yaw)*r.uz>0?1:-1);c.v=0}}}continue}
+   if(c.wl>0){slide(c,dt);if(c.wl<=0){const r=nearRoad(c.x,c.z,1);if(c.big||!r||r.d>r.e.hw){c.wl=-1;c.kz=G.t;c.vx=c.vz=0}else{c.wl=0;c.nx=undefined;c.on=null;c.geri=c.mola=0;c.e=r.e;c.s=r.s;c.dir=r.e.o?1:(sin(c.yaw)*r.ux+cos(c.yaw)*r.uz>0?1:-1);c.v=0}}}continue}
   const fx=sin(c.yaw),fz=cos(c.yaw);let vt=SPD[c.e.c]*c.k*(G.rain>.5?.85:1);const rem=c.dir>0?c.e.len-c.s:c.s,nd=nodes[c.dir>0?c.e.b:c.e.a];if(nd.e.length>2&&c.e.c>1)vt=min(vt,5+rem*.35);
   const o=yolu(c,10),turn=1-(o[2]*fx+o[3]*fz);vt*=1/(1+turn*3);
   let bl=null;const see=(x,z,ov)=>{const dx=x-c.x,dz=z-c.z,l=dx*fx+dz*fz,s=abs(dx*fz-dz*fx);if(l>0&&l<7+c.half+c.v*1.25&&s<1.75){vt=min(vt,max(0,(l-c.half-3.6)*.9+max(0,ov)));bl=1}};
@@ -128,6 +128,7 @@ function hitCars(){const c=car,f=[sin(c.yaw),cos(c.yaw)];for(const q of[...cars,
 
 // ───────── yayalar ─────────
 const peds=[];
+function kenaraAt(p){const dx=p.x-car.x,dz=p.z-car.z;if(abs(dx)>3||abs(dz)>3||abs(p.y-car.y)>1.6)return null;const f=sin(car.yaw),g=cos(car.yaw),l=dx*f+dz*g,s=dx*g-dz*f,L=2.32,W=1.08;if(abs(l)>=L||abs(s)>=W)return null;const C=[[W-s,g,-f],[-W-s,g,-f],[L-l,f,g],[-L-l,f,g]].sort((a,b)=>abs(a[0])-abs(b[0])).map(([k,a,b])=>[a*k,b*k]),bos=(m,e)=>!evde(p.x+m[0],p.z+m[1],.15)&&(e||asf(p.x+m[0],p.z+m[1],p.y)<0),m=C.find(q=>bos(q,0))||C.find(q=>bos(q,1))||C[0];p.x+=m[0];p.z+=m[1];return m}
 // kaldırımdan hiç inmezler: yaka() nereye basılabileceğini metre metre söyler
 function pedEkle(e,s,sd,dir,o={}){const a=yaka(e,sd),i=round(s);if(!a[i]||bosluk(a,i,1)+bosluk(a,i,-1)<14)return null;const k=onEdge(e,i,{}),q=sd*(e.hw+a[i]),p={e,s:i,dir,sd,a,o:0,dx:0,dz:0,dur:0,v:rr(.9,1.6),col:pick(COL),ph:R()*9,run:0,x:k.x-k.uz*q,z:k.z+k.ux*q,y:k.h,yaw:atan2(k.ux*dir,k.uz*dir),...o};peds.push(p);return p}
 // kavşak köşesi: yola inmeden varılabilen komşu kaldırım
@@ -143,10 +144,13 @@ function stepPeds(dt){if(peds.length<G.np&&R()<.3){const a=R()*2*PI,d=rr(60,150)
   const o=onEdge(p.e,p.s,_o),A=p.a[floor(p.s)]||p.a[ceil(p.s)],B=p.a[ceil(p.s)]||A,w=p.e.hw+lerp(A,B,p.s-floor(p.s)),at=q=>[o.x-o.uz*p.sd*(w+q)+p.dx,o.z+o.ux*p.sd*(w+q)+p.dz];
   // araba üstüne gelirse yoldan uzağa kaç, ama duvarın içine girme
   if(p.run>0){const q=min(2.6,p.o+dt*6),t=at(q);if(yurur(t[0],t[1],o.h))p.o=q}else p.o=max(0,p.o-dt*.6);
-  const[nx,nz]=at(p.o),mx=nx-p.x,mz=nz-p.z;if(hypot(mx,mz)>1e-4)p.yaw+=angd(atan2(mx,mz)-p.yaw)*min(1,dt*9);p.x=nx;p.z=nz;p.y=ground(nx,nz,o.h);p.ph+=dt*p.v*(p.run>0?9:5)}}
+  while(p.o>0){const t=at(p.o);if(!evde(t[0],t[1],.2))break;p.o=max(0,p.o-.25)}
+  const[nx,nz]=at(p.o),mx=nx-p.x,mz=nz-p.z;if(hypot(mx,mz)>1e-4)p.yaw+=angd(atan2(mx,mz)-p.yaw)*min(1,dt*9);p.x=nx;p.z=nz;p.y=ground(nx,nz,o.h);
+  // taksi kimsenin içinden geçmez: yaya kenara sıçrar
+  {const k=kenaraAt(p);if(k){p.dx+=k[0];p.dz+=k[1];if(v>2&&!p.run&&R()<.7)snd.yell();p.run=max(p.run,.8);if(v<1.5){/* duran taksinin etrafında takılma: ondan uzağa yürü */p.dir=(p.x-car.x)*o.ux+(p.z-car.z)*o.uz>0?1:-1;const q=p.s+p.dir*1.6*dt;if(p.a[p.dir>0?ceil(q):floor(q)])p.s=q}}}p.ph+=dt*p.v*(p.run>0?9:5)}}
 
 // ───────── güzergâh ─────────
-function route(x,z,yaw,goal){const r=nearRoad(x,z,2)||nearRoad(x,z,12);if(!r)return null;const N=nodes.length,D=new Float64Array(N).fill(1e12),pv=new Array(N),done=new Uint8Array(N),w=e=>1/SPD[e.c],WR=6;
+function route(x,z,yaw,goal){const r=nearRoad(x,z,2)||nearRoad(x,z,12);if(!r)return null;const N=nodes.length,D=new Float64Array(N).fill(1e12),pv=new Array(N),done=new Uint8Array(N),w=e=>1/SPD[e.c],WR=60;
  const fw=sin(yaw)*r.ux+cos(yaw)*r.uz;const seedN=(n,l,d)=>{const c=l*w(r.e)*(r.e.o&&d<0?WR:1)+(fw*d<-.3?6:0);if(c<D[n]){D[n]=c;pv[n]=null}};seedN(r.e.b,r.e.len-r.s,1);seedN(r.e.a,r.s,-1);
  let bn=-1,bc=1e12;const direct=r.e===goal.e;const h=[[D[r.e.a],r.e.a],[D[r.e.b],r.e.b]];
  while(h.length){let m=0;for(let i=1;i<h.length;i++)if(h[i][0]<h[m][0])m=i;const[c,n]=h[m];h[m]=h[h.length-1];h.pop();if(done[n])continue;done[n]=1;if(c>bc)break;const ge=goal.e;if(n===ge.a||n===ge.b){for(const d of[1,-1])if((d>0?ge.a:ge.b)===n){const q=c+(d>0?goal.s:ge.len-goal.s)*w(ge)*(ge.o&&d<0?WR:1);if(q<bc){bc=q;bn=n*2+(d>0?0:1)}}}

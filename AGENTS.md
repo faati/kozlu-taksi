@@ -74,6 +74,7 @@ cd harita && python3 bake2.py   # çıktı: harita/data.json
 - `S.nw` tek başına genel pencere dokusunu her cephede kaldırmaz; `1liman.js` içindeki `clad()` cepheyi örter.
 - **Yolda hiçbir şey durmaz.** Asfaltın içi `asf(x,z,y)` ile ölçülür (artı: yolda). Yalnızca en yakın yola bakma; komşu yol, yolun kendi virajı ve üstten geçen yol (`ustYol`) da sayılır. Yayalar yola inmez.
 - Rastgele dizi (`rnd()`) sırayla tüketilir; araya yeni `rnd()` çağrısı eklemek bütün haritadaki ağaç ve araçları değiştirir.
+- Taksi: ölçüler `2model.js` içindeki `SPEC.taxi`, süsler `taxiX`, jant `wheelTaxi`. Öne ya da arkaya bakan yuvarlak parçada `lat(..., 'z', ...)` kullan; dönüşüm fonksiyonu normalleri çevirmez, parça ters ışıklanır.
 - Yeni bina ya da duvardan sonra `walls()` ve `scan()` testlerini koş.
 
 ## Tarayıcı testi
@@ -87,6 +88,8 @@ Repo kökünden sunucuyu aç (`python3 -m http.server 8767`), oyunu <http://loca
 `gecti: true` beklenir. İki "basamak" bilinen bir durumdur. Tek tek yardımcılar:
 
 - `duragan()` ve `await hareketli()`: yoldaki direk, eşya, araç, yaya gibi mantık hatalarını koordinatıyla listeler (`mantik.js`).
+- `duragan2()`: havada ya da suda duran nesne, ters şerit, ters yöne rota, önü kapalı tabela, iç içe bina. Sarmaşıklar, refüj ağaçları ve geniş blok üstüne oturan kuleler listede görünür, hata değildir.
+- `yayaKacis()`: taksiyi yayaların üstüne sürer; kimsenin içinden geçmemeli, kimse duvara girmemeli.
 - `await trafik(sn)`: iç içe geçen, bekleyen ve takılan araçlar ile ortalama hız. Trafiği değiştirince önce ve sonra ölç; iç içe geçmeyi önlemek kolayca kilitlenme yaratır.
 - `sheet([[x,z,pusula,eğim,saat], …], sütun)`: birden çok bakışı tek ekranda gösterir; `unsheet()` kapatır.
 - `play(x,z,sn)`: gerçek döngüyle hız ölçer. Önce ve sonra sürümünü aynı pencerede art arda ölç, mutlak değere güvenme.

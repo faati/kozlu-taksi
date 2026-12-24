@@ -36,7 +36,8 @@ function stepJob(dt){if(sayT>0&&(sayT-=dt)<=0)$('say').classList.add('off0');if(
  if(job.st==='call'){if(job.t<=0){reject();return}}
  else if(job.st==='go'){const d=hypot(cust.x-car.x,cust.z-car.z);if(job.t<0&&!cust.walk){endJob(false,'Müşteri beklemekten vazgeçti');return}
   if(d<13&&v<.8&&!cust.walk){cust.walk=1;cust.don=0;snd.blip()}
-  if(!cust.walk){const dx=cust.spot.px-cust.x,dz=cust.spot.pz-cust.z,q=hypot(dx,dz);cust.don=q>.3?1:0;if(cust.don){cust.x+=dx/q*2.2*dt;cust.z+=dz/q*2.2*dt;cust.yaw=atan2(dx,dz)}}
+  if(!cust.walk){cust.y=ground(cust.x,cust.z);if(kenaraAt(cust)&&v>3&&sayT<=0)say(job.who.n,'Aman, eziyordun beni!')}
+  if(!cust.walk&&hypot(cust.x-car.x,cust.z-car.z)>2.6){const dx=cust.spot.px-cust.x,dz=cust.spot.pz-cust.z,q=hypot(dx,dz);cust.don=q>.3?1:0;if(cust.don){cust.x+=dx/q*2.2*dt;cust.z+=dz/q*2.2*dt;cust.yaw=atan2(dx,dz)}}
   if(cust.walk===1){if(v>2.5){cust.walk=0;say(job.who.n,'Dur, daha binmedim!')}else{const p=xf(pose(car.x,car.y,car.z,car.yaw),(cust.x-car.x)*cos(car.yaw)-(cust.z-car.z)*sin(car.yaw)>0?1.15:-1.15,0,-.5),dx=p[0]-cust.x,dz=p[2]-cust.z,q=hypot(dx,dz);cust.yaw=atan2(dx,dz);if(q>.35){cust.x+=dx/q*3.2*dt;cust.z+=dz/q*3.2*dt}else{job.col=cust.col;cust=null;job.st='ride';job.T=job.t=20+job.d2/(job.who.k==='acele'?9.5:5);job.lx=car.x;job.lz=car.z;snd.door();car.hv-=.5;say(job.who.n,pick(job.who.in)+' <br>'+job.to.n+'.',6);rtT=0;drawJob();return}}}}
  else if(job.st==='ride'){const d=hypot(car.x-job.lx,car.z-job.lz);if(d>3){if(d<60)job.dist+=d;job.lx=car.x;job.lz=car.z}
   if(job.who.k==='gaz'){if(car.slip>.3&&v>7)job.fun+=dt*13;if(v>25)job.fun+=dt*2.5}else{const a=hypot(car.lat,car.lon);if(a>7.4)comfort(-dt*(a-6)*3.2);if(v>27)comfort(-dt*1.2)}
