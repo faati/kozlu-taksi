@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.npy binary
+*.pkl binary
+*.tif binary
+index.html linguist-generated
+data.json linguist-generated
+plan/temel.json linguist-generated
+harita/** linguist-vendored
