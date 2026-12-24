@@ -60,9 +60,10 @@ cd harita && python3 bake2.py   # çıktı: harita/data.json
 | `1carsi.js` | Çarşı binaları (üretilen liste) ve ayrıntıları |
 | `1yali.js` | Refüj, üst geçit, duvarlar, dere kenarı, trafik parkı |
 | `1liman.js` | Liman binası, otogar, Terminal Kafe ve Taksi, D010 göbeğindeki madenci |
+| `1duzen.js` | Yolu boşaltan son geçiş (`mkDuzen`: direk, eşya, park, ağaç), kaldırımda yürünebilir yer (`yaka`), müşteri bekleme yeri |
 | `2gl.js` | WebGL2 gölgelendiriciler ve çizim |
 | `2model.js` | Araç, ağaç ve direk modelleri |
-| `3game.js` | Sürüş, trafik, çarpışma |
+| `3game.js` | Sürüş, trafik, çarpışma, yayalar |
 | `4job.js` | Çağrılar, müşteriler, ücret |
 | `5main.js` | Döngü, girişler, HUD, ses, `window.KT` test arayüzü |
 
@@ -71,11 +72,13 @@ cd harita && python3 bake2.py   # çıktı: harita/data.json
 - Çizim parçaları `chunk(0|1|2,x,z)`: zemin, bina, ayrıntı.
 - Tabela atlası 512 etiket alır, **505'i dolu**. Fazlası eskilerin üstüne yazılır. Çok tabela ekleyeceksen önce atlası büyüt.
 - `S.nw` tek başına genel pencere dokusunu her cephede kaldırmaz; `1liman.js` içindeki `clad()` cepheyi örter.
+- **Yolda hiçbir şey durmaz.** Asfaltın içi `asf(x,z,y)` ile ölçülür (artı: yolda). Yalnızca en yakın yola bakma; komşu yol, yolun kendi virajı ve üstten geçen yol (`ustYol`) da sayılır. Yayalar yola inmez.
+- Rastgele dizi (`rnd()`) sırayla tüketilir; araya yeni `rnd()` çağrısı eklemek bütün haritadaki ağaç ve araçları değiştirir.
 - Yeni bina ya da duvardan sonra `walls()` ve `scan()` testlerini koş.
 
 ## Tarayıcı testi
 
-Repo kökünden sunucuyu aç (`python3 -m http.server 8767`), oyunu aç, konsolda:
+Repo kökünden sunucuyu aç (`python3 -m http.server 8767`), oyunu <http://localhost:8767/#denet> adresiyle aç, konsolda:
 
 ```js
 (0,eval)(await (await fetch('/araclar/test.js')).text()); await hepsi()
@@ -83,6 +86,7 @@ Repo kökünden sunucuyu aç (`python3 -m http.server 8767`), oyunu aç, konsold
 
 `gecti: true` beklenir. İki "basamak" bilinen bir durumdur. Tek tek yardımcılar:
 
+- `duragan()` ve `await hareketli()`: yoldaki direk, eşya, araç, yaya gibi mantık hatalarını koordinatıyla listeler (`mantik.js`).
 - `sheet([[x,z,pusula,eğim,saat], …], sütun)`: birden çok bakışı tek ekranda gösterir; `unsheet()` kapatır.
 - `play(x,z,sn)`: gerçek döngüyle hız ölçer. Önce ve sonra sürümünü aynı pencerede art arda ölç, mutlak değere güvenme.
 - `drive([yol no])`, `heat(sn)`: yol geçişi ve otomatik sürücü. `heat` önce koşmalı.
@@ -94,4 +98,5 @@ Testler geçse de değiştirdiğin yere gündüz ve gece gözle bak.
 - Proje sahibi v4.2 ve v4.3'ü henüz değerlendirmedi.
 - **Tahmini:** liman binasının cepheleri (yalnızca havadan görüldü), bazı dükkân adları, tek yönden görülen binaların diğer yüzleri, "Çerez - Şekerleme", "Bilet Satış" ve yön levhası yazıları.
 - **Hız:** 24 Aralık 2026'da test panelinde v4.2 ve v4.3 her çözünürlükte 30 karede kaldı, oysa bir kare yaklaşık 13 ms sürüyordu. Nedeni bulunamadı; gerçek tarayıcıda ölçülmeli.
+- Trafikteki araçlar kavşak birleşmelerinde seyrek de olsa iç içe geçebiliyor (`hareketli()` çıktısında `ic_ice_arac`).
 - Yol 130'da (354, 396) yakınındaki tepe sert.

@@ -25,17 +25,18 @@ function endJob(ok,msg){job=null;cust=null;rt=null;snd.ring=0;nextCall=G.t+rr(5,
 function pay(){const j=job,w=j.who,cheat=j.dist>j.d2*1.7+300,dist=cheat?j.d2:j.dist,fare=round(max(TAR.min,TAR.open+dist/1000*TAR.km));let sc,late=j.t<0;if(w.k==='acele')sc=late?2.6-min(1.4,-j.t/40):4+j.t/j.T*3;else if(w.k==='gaz')sc=2+j.fun/22;else sc=1+j.com/24;if(w.k!=='gaz')sc-=(100-j.com)/90;if(cheat)sc-=1;sc=clamp(round(sc*2)/2,1,5);
  const tip=sc>=3.5?round(fare*(sc-3)*.2/5)*5:0;G.cash+=fare+tip;G.done++;G.stars+=sc;save();
  const st='★'.repeat(floor(sc))+(sc%1?'½':'');$('bill').innerHTML=`<h3>${j.to.n}</h3><div><span>Yol</span><span>${km(j.dist)}</span></div><div><span>Taksimetre</span><span>${tl(fare)}</span></div><div><span>Bahşiş</span><span>${tl(tip)}</span></div><div><span>Puan</span><span>${st}</span></div><div class="t"><span>Toplam</span><span>${tl(fare+tip)}</span></div><p>“${cheat?'Biraz dolaştırdın gibi geldi bana…':sc>=3.5?w.ok:w.bad}”</p>`;$('bill').classList.remove('off');billT=6;snd.cash();
- cust={x:car.x,z:car.z,vis:1,ph:0,walk:2,col:j.col,yaw:0,spot:j.to,ttl:9};const p=xf(pose(car.x,car.y,car.z,car.yaw),-1.3,0,-.4);cust.x=p[0];cust.z=p[2];job=null;rt=null;nextCall=G.t+rr(7,13);drawJob()}
+ cust={x:car.x,z:car.z,vis:1,ph:0,walk:2,col:j.col,yaw:0,spot:j.to,ttl:9};const p=xf(pose(car.x,car.y,car.z,car.yaw),-1.3,0,-.4);cust.x=p[0];cust.z=p[2];{const r=nearRoad(cust.x,cust.z,2);if(r){const b=beklemeYeri(r.e,r.s,(cust.x-r.x)*-r.uz+(cust.z-r.z)*r.ux>0?1:-1);cust.spot=b;cust.kal=[r.e,b.s,b.sd]}}job=null;rt=null;nextCall=G.t+rr(7,13);drawJob()}
 let billT=0;
 function stepJob(dt){if(sayT>0&&(sayT-=dt)<=0)$('say').classList.add('off0');if(toastT>0&&(toastT-=dt)<=0)$('toast').classList.add('off0');if(billT>0&&(billT-=dt)<=0)$('bill').classList.add('off');
  const v=hypot(car.vx,car.vz);
- if(cust){cust.ph+=dt*8;if(cust.walk===2){cust.ttl-=dt;const dx=cust.spot.px-cust.x,dz=cust.spot.pz-cust.z,d=hypot(dx,dz);if(d>.4){cust.x+=dx/d*1.5*dt;cust.z+=dz/d*1.5*dt;cust.yaw=atan2(dx,dz)}else cust.idle=1;if(cust.ttl<0&&!job)cust=null}}
+ if(cust){cust.ph+=dt*8;if(cust.walk===2){cust.ttl-=dt;const dx=cust.spot.px-cust.x,dz=cust.spot.pz-cust.z,d=hypot(dx,dz);if(d>.4){cust.x+=dx/d*1.5*dt;cust.z+=dz/d*1.5*dt;cust.yaw=atan2(dx,dz)}else{cust.idle=1;if(cust.kal){const[e,s,sd]=cust.kal,p=pedEkle(e,s,sd,R()<.5?1:-1,{col:cust.col});if(p){p.dx=cust.x-p.x;p.dz=cust.z-p.z;p.x=cust.x;p.z=cust.z;p.yaw=cust.yaw;cust=null}else cust.kal=null}}if(cust&&cust.ttl<0&&!job)cust=null}}
  if(!job){if(G.t>nextCall){nextCall=G.t+4;newCall()}
   const s=PLACES.find(p=>p.n==='Kozlu Sanayi Sitesi');if(s&&car.dmg>3&&v<.6&&hypot(car.x-s.x,car.z-s.z)<16){const c=min(G.cash,round(car.dmg*6));G.cash-=c;car.dmg=0;car.caps=[1,1,1,1];toast('Kaporta düzeldi: '+tl(c),2.5);snd.cash();save()}return}
  job.t-=dt;
  if(job.st==='call'){if(job.t<=0){reject();return}}
  else if(job.st==='go'){const d=hypot(cust.x-car.x,cust.z-car.z);if(job.t<0&&!cust.walk){endJob(false,'Müşteri beklemekten vazgeçti');return}
-  if(d<13&&v<.8&&!cust.walk){cust.walk=1;snd.blip()}
+  if(d<13&&v<.8&&!cust.walk){cust.walk=1;cust.don=0;snd.blip()}
+  if(!cust.walk){const dx=cust.spot.px-cust.x,dz=cust.spot.pz-cust.z,q=hypot(dx,dz);cust.don=q>.3?1:0;if(cust.don){cust.x+=dx/q*2.2*dt;cust.z+=dz/q*2.2*dt;cust.yaw=atan2(dx,dz)}}
   if(cust.walk===1){if(v>2.5){cust.walk=0;say(job.who.n,'Dur, daha binmedim!')}else{const p=xf(pose(car.x,car.y,car.z,car.yaw),(cust.x-car.x)*cos(car.yaw)-(cust.z-car.z)*sin(car.yaw)>0?1.15:-1.15,0,-.5),dx=p[0]-cust.x,dz=p[2]-cust.z,q=hypot(dx,dz);cust.yaw=atan2(dx,dz);if(q>.35){cust.x+=dx/q*3.2*dt;cust.z+=dz/q*3.2*dt}else{job.col=cust.col;cust=null;job.st='ride';job.T=job.t=20+job.d2/(job.who.k==='acele'?9.5:5);job.lx=car.x;job.lz=car.z;snd.door();car.hv-=.5;say(job.who.n,pick(job.who.in)+' <br>'+job.to.n+'.',6);rtT=0;drawJob();return}}}}
  else if(job.st==='ride'){const d=hypot(car.x-job.lx,car.z-job.lz);if(d>3){if(d<60)job.dist+=d;job.lx=car.x;job.lz=car.z}
   if(job.who.k==='gaz'){if(car.slip>.3&&v>7)job.fun+=dt*13;if(v>25)job.fun+=dt*2.5}else{const a=hypot(car.lat,car.lon);if(a>7.4)comfort(-dt*(a-6)*3.2);if(v>27)comfort(-dt*1.2)}
